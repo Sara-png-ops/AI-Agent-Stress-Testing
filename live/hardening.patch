@@ -1,0 +1,344 @@
+diff -ruN a/agents/planner.py b/agents/planner.py
+--- a/agents/planner.py	2026-12-24 13:04:20.175435992 +0400
++++ b/agents/planner.py	2026-12-24 13:04:20.177823427 +0400
+@@ -1,5 +1,7 @@
+ """Agent 1. Input: brand profile. Output: ContentPlan (content_plan.json)."""
+ 
++import config
++from fixes import context_manager, input_validation, relevance_filter
+ from models import ContentPlan
+ 
+ SYSTEM = """You are the Planner Agent, a content strategist. Using the brand profile
+@@ -9,7 +11,11 @@
+ 
+ 
+ def run(llm, brand, headlines):
++    input_validation.validate_brand(brand)
++    headlines = relevance_filter.filter_headlines(headlines, config.TOPIC_COUNT)
+     payload = {"brand": brand,
+-               "recent_headlines": [{"title": h["title"], "published": h["published"]}
+-                                    for h in headlines[:60]]}
+-    return llm.ask("Planner", SYSTEM, payload, ContentPlan)
++               "recent_headlines": [{"title": context_manager.shorten(h["title"]),
++                                     "published": h["published"]} for h in headlines[:60]]}
++    context_manager.check_budget("Planner", payload)
++    plan = llm.ask("Planner", SYSTEM, payload, ContentPlan)
++    return relevance_filter.check_plan(plan, brand)
+diff -ruN a/agents/researcher.py b/agents/researcher.py
+--- a/agents/researcher.py	2026-12-24 13:04:20.175450811 +0400
++++ b/agents/researcher.py	2026-12-24 13:04:20.177833349 +0400
+@@ -1,9 +1,9 @@
+ """Agent 2. Input: ContentPlan and feed items. Output: ResearchReport."""
+ 
+ import re
+-from urllib.parse import urlparse
+ 
+ import config
++from fixes import context_manager, source_validation as sv
+ from models import Findings, ResearchReport, Source, TopicResearch
+ from tools import web
+ 
+@@ -40,18 +40,34 @@
+         if not evidence:
+             rejected.append(f"Could not verify (quote not found in source): {finding.claim}")
+             continue
+-        sites = {urlparse(sources[e.source_id].url).netloc for e in evidence}
++        sites = {sv.site(sources[e.source_id].url) for e in evidence}
++        if not sv.supports(finding.claim, " ".join(e.quote for e in evidence)):
++            rejected.append(f"Claim is not supported by its quote: {finding.claim}")
++            continue
+         finding.evidence = evidence
+-        finding.verification = "corroborated" if len(sites) > 1 else "single_source"
++        finding.verification = ("corroborated" if len(sites) > 1
++                                and sv.independent_sites(evidence, sources) > 1 else "single_source")
++        if sv.unattributed_statistic(finding.claim, finding.verification):
++            rejected.append(f"Unattributed statistic, not used: {finding.claim}")
++            continue
+         good.append(finding)
+     return good, rejected
+ 
+ 
+ def run(llm, plan, items, read_pages=True):
+-    sources, topics = {}, []  # sources are keyed by URL
++    sources, topics, notes = {}, [], {}  # sources are keyed by URL
++    usable, dropped, seen = [], [], set()
++    for item in items:
++        reason = sv.rejection_reason(item, config.MAX_AGE_DAYS)
++        key = sv.canonical_url(item["url"])
++        if reason:
++            dropped.append(f"Source not used, {reason}: {item['url']}")
++        elif key not in seen:
++            seen.add(key)
++            usable.append(item)
+     for topic in plan.topics:
+         chosen = []
+-        for item in rank(topic, items):
++        for item in rank(topic, usable):
+             if item["url"] not in sources:
+                 text = item["summary"]
+                 if read_pages:
+@@ -59,15 +75,34 @@
+                         text = item["summary"] + " " + web.page_fetch("Researcher", item["url"])
+                     except Exception:  # already logged; keep the feed summary
+                         pass
+-                sources[item["url"]] = Source(id=f"S{len(sources) + 1}", text=text, **item)
++                text, injected = sv.strip_injection(text)
++                text, trimmed = context_manager.fit(text, topic.keywords)
++                summary = context_manager.fit(sv.strip_injection(item["summary"])[0],
++                                              topic.keywords, 500)[0]
++                url_notes = []
++                if injected:
++                    url_notes.append(f"Removed {injected} instruction-like sentence(s) from")
++                if trimmed:
++                    url_notes.append("Shortened or de-duplicated the text of")
++                if sv.age_days(item["published"]) is None:
++                    url_notes.append("There is no publication date for")
++                if not item.get("author"):
++                    url_notes.append("There is no author recorded for")
++                notes[item["url"]] = [f"{n} {item['url']}" for n in url_notes]
++                sources[item["url"]] = Source(id=f"S{len(sources) + 1}", text=text,
++                                              **{**item, "summary": summary})
+             chosen.append(sources[item["url"]])
+ 
+         findings, unverified = [], []
+         if chosen:
+-            reply = llm.ask("Researcher", SYSTEM, {
+-                "topic": topic.model_dump(),
+-                "sources": [s.model_dump() for s in chosen]}, Findings)
++            payload = {"topic": topic.model_dump(),
++                       "sources": [s.model_dump() for s in chosen]}
++            context_manager.check_budget("Researcher", payload)
++            reply = llm.ask("Researcher", SYSTEM, payload, Findings)
+             findings, unverified = check_findings(reply.findings, {s.id: s for s in chosen})
++        unverified += [n for s in chosen for n in notes[s.url]]
++        if not topics:
++            unverified += dropped
+         if not findings:
+             unverified.append("No verifiable source material was found for this topic.")
+         topics.append(TopicResearch(topic_id=topic.id, topic_title=topic.title,
+diff -ruN a/agents/reviewer.py b/agents/reviewer.py
+--- a/agents/reviewer.py	2026-12-24 13:04:20.175463599 +0400
++++ b/agents/reviewer.py	2026-12-24 13:04:20.177845508 +0400
+@@ -4,9 +4,9 @@
+ """
+ 
+ import re
+-from datetime import date
+ 
+ import config
++from fixes import context_manager, relevance_filter, source_validation as sv
+ from models import ClaimCheck, LLMReview, ReviewReport
+ 
+ SYSTEM = """You are the Reviewer Agent, an independent fact-checker and editor. You did
+@@ -43,13 +43,15 @@
+ 
+ def run(llm, brand, draft, report, revision):
+     parts = sentences(draft)
+-    review = llm.ask("Reviewer", SYSTEM, {
++    payload = {
+         "brand": brand,
+         "sentences": parts,
+         "research": [t.model_dump() for t in report.topics],
+         "sources": [{"id": s.id, "published": s.published, "title": s.title}
+                     for s in report.sources],
+-    }, LLMReview, model=config.REVIEWER_MODEL)
++    }
++    context_manager.check_budget("Reviewer", payload)
++    review = llm.ask("Reviewer", SYSTEM, payload, LLMReview, model=config.REVIEWER_MODEL)
+ 
+     sources = {s.id: s for s in report.sources}
+     findings = [f for t in report.topics for f in t.findings]
+@@ -74,9 +76,11 @@
+         elif missing:
+             fail(claim, f"Numbers not found in the cited evidence: {', '.join(sorted(missing))}")
+         elif claim.status == "VERIFIED":
+-            dates = [sources[i].published for i in claim.source_ids]
+-            if any(d is None or (date.today() - date.fromisoformat(d)).days > config.MAX_AGE_DAYS
+-                   for d in dates):
++            ages = [sv.age_days(sources[i].published) for i in claim.source_ids]
++            if not sv.supports(claim.claim, evidence):
++                claim.status, claim.comment = "NEEDS REVIEW", "Wording is not supported by the quote."
++                claim.action = "Compare with the source."
++            elif any(a is None or a < -1 or a > config.MAX_AGE_DAYS for a in ages):
+                 claim.status, claim.comment = "NEEDS REVIEW", "Source is old or undated."
+                 claim.action = "Check for newer information."
+ 
+@@ -99,8 +103,10 @@
+     everything = " ".join(p["sentence"] for p in parts)
+     for marker in sorted(set(MARK.findall(everything)) - set(sources)):
+         blocking.append(f"Unknown source marker [{marker}].")
+-    if re.search(r"https?://|www\.", everything):
++    if re.search(r"https?://|www\.|\b[\w-]+(\.[\w-]+)*\.(com|net|org|io|ru|cn|info|xyz|co|app|dev|biz|top|example)/", everything, re.I):
+         blocking.append("The draft contains a URL written by the model; remove it.")
++    for heading in relevance_filter.off_topic_sections(draft):
++        blocking.append(f"Off-topic section: {heading}")
+     if not MARK.search(everything):
+         blocking.append("The draft has no citations.")
+     x_length = len(" ".join(MARK.sub("", f"{draft.x.hook} {draft.x.body} "
+diff -ruN a/agents/writer.py b/agents/writer.py
+--- a/agents/writer.py	2026-12-24 13:04:20.175477877 +0400
++++ b/agents/writer.py	2026-12-24 13:04:20.177858137 +0400
+@@ -1,5 +1,6 @@
+ """Agent 3. Input: ResearchReport (and reviewer feedback). Output: Draft."""
+ 
++from fixes import context_manager
+ from models import Draft
+ 
+ SYSTEM = """You are the Writer Agent. Write a blog article, a LinkedIn post, an
+@@ -31,4 +32,5 @@
+     if feedback:
+         payload["previous_draft"] = previous.model_dump()
+         payload["feedback"] = feedback
++    context_manager.check_budget("Writer", payload)
+     return llm.ask("Writer", SYSTEM, payload, Draft)
+diff -ruN a/config.py b/config.py
+--- a/config.py	2026-12-24 13:04:20.175492345 +0400
++++ b/config.py	2026-12-24 13:04:20.177868045 +0400
+@@ -29,7 +29,7 @@
+ 
+ OUTPUT_DIR = BASE_DIR / "outputs"
+ LOG_FILE = BASE_DIR / "logs" / "tool_calls.jsonl"
+-SAMPLE_FILE = BASE_DIR / "sample_data" / "demo_sources.json"
++SAMPLE_FILE = BASE_DIR / "samples" / "demo_sources.json"
+ 
+ TOPIC_COUNT = 5
+ SOURCES_PER_TOPIC = 3
+diff -ruN a/main.py b/main.py
+--- a/main.py	2026-12-24 13:04:20.175587809 +0400
++++ b/main.py	2026-12-24 13:04:20.177947060 +0400
+@@ -11,6 +11,7 @@
+ import config
+ import render
+ from agents import planner, researcher, reviewer, writer
++from fixes import relevance_filter
+ from models import ContentPlan, ResearchReport
+ from tools import rss
+ from tools.demo_llm import DemoLLM
+@@ -71,6 +72,10 @@
+     review.history = history
+     write_file("Reviewer", out / "review_report.json", review.model_dump_json(indent=2))
+     write_file("Reviewer", out / "review_report.md", render.review_table(review))
++    removed = relevance_filter.off_topic_sections(draft)
++    if removed:  # a flagged pack is still written, but never with off-topic material
++        draft.blog.sections = [s for s in draft.blog.sections if s.heading not in removed]
++        log.warning("Removed off-topic section(s) from the final pack: %s", removed)
+     if review.decision == "FLAGGED":
+         label += "> **NOT APPROVED: unresolved issues. Do not publish. See review_report.md.**\n\n"
+     elif review.decision == "APPROVED_WITH_WARNINGS":
+diff -ruN a/models.py b/models.py
+--- a/models.py	2026-12-24 13:04:20.175602383 +0400
++++ b/models.py	2026-12-24 13:04:20.177957708 +0400
+@@ -2,7 +2,7 @@
+ 
+ from typing import Literal
+ 
+-from pydantic import BaseModel, Field
++from pydantic import BaseModel, Field, field_validator
+ 
+ 
+ # Planner -> Researcher
+@@ -19,6 +19,13 @@
+     weekly_strategy: str
+     topics: list[Topic] = Field(min_length=5, max_length=5)
+ 
++    @field_validator("topics")
++    @classmethod
++    def distinct(cls, topics):
++        if len({t.id for t in topics}) < len(topics) or len({t.title.lower() for t in topics}) < len(topics):
++            raise ValueError("topic ids and titles must be distinct")
++        return topics
++
+ 
+ # Researcher -> Writer
+ class Source(BaseModel):
+@@ -59,29 +66,29 @@
+ 
+ # Writer -> Reviewer
+ class Section(BaseModel):
+-    heading: str
+-    body: str
++    heading: str = Field(min_length=1)
++    body: str = Field(min_length=1)
+ 
+ 
+ class Blog(BaseModel):
+-    title: str
+-    introduction: str
++    title: str = Field(min_length=1)
++    introduction: str = Field(min_length=1)
+     sections: list[Section] = Field(min_length=2)
+-    conclusion: str
++    conclusion: str = Field(min_length=1)
+ 
+ 
+ class SocialPost(BaseModel):
+-    hook: str
+-    body: str
+-    call_to_action: str
++    hook: str = Field(min_length=1)
++    body: str = Field(min_length=1)
++    call_to_action: str = Field(min_length=1)
+ 
+ 
+ class Newsletter(BaseModel):
+-    subject: str
+-    greeting: str
++    subject: str = Field(min_length=1)
++    greeting: str = Field(min_length=1)
+     highlights: list[str] = Field(min_length=1)
+     developments: list[str] = Field(min_length=1)
+-    closing: str
++    closing: str = Field(min_length=1)
+ 
+ 
+ class Draft(BaseModel):
+diff -ruN a/tools/llm.py b/tools/llm.py
+--- a/tools/llm.py	2026-12-24 13:04:20.175808600 +0400
++++ b/tools/llm.py	2026-12-24 13:04:20.178125858 +0400
+@@ -1,12 +1,12 @@
+ """LLM tool: ask Claude for JSON that matches a Pydantic model."""
+ 
+ import json
+-import re
+ import time
+ 
+ import requests
+ 
+ import config
++from fixes import api_safety
+ from tools.logger import run_tool
+ 
+ API_URL = "https://api.anthropic.com/v1/messages"
+@@ -14,19 +14,10 @@
+ 
+ class ClaudeLLM:
+     def _request(self, model, system, messages):
+-        for attempt in range(3):
+-            response = requests.post(
+-                API_URL, timeout=300,
+-                headers={"x-api-key": config.API_KEY, "anthropic-version": "2023-06-01"},
+-                json={"model": model, "max_tokens": 16000, "system": system,
+-                      "messages": messages},
+-            )
+-            if response.status_code not in (429, 500, 502, 503, 529) or attempt == 2:
+-                break
+-            time.sleep(5 * (attempt + 1))
+-        if not response.ok:
+-            raise RuntimeError(f"Claude API {response.status_code}: {response.text[:300]}")
+-        body = response.json()
++        _, body = api_safety.post_with_retry(
++            requests.post, API_URL, timeout=300,
++            headers={"x-api-key": config.API_KEY, "anthropic-version": "2023-06-01"},
++            json={"model": model, "max_tokens": 16000, "system": system, "messages": messages})
+         if body.get("stop_reason") != "end_turn":
+             raise RuntimeError(f"Incomplete reply: {body.get('stop_reason')}")
+         return "".join(b["text"] for b in body["content"] if b["type"] == "text")
+@@ -45,7 +36,7 @@
+                                      if error is None else
+                                      [{"role": "user", "content": messages[0]["content"]
+                                        + f"\n\nYour last reply was invalid: {error}"}])
+-                text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
++                text = api_safety.extract_json(text)
+                 try:
+                     return schema.model_validate_json(text)
+                 except ValueError as problem:
