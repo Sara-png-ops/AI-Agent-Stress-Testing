@@ -1,0 +1,30 @@
+{
+  "label": "SAMPLE of 4 cases. SIMULATED: real execution of the code with a scripted mock model and fictional data",
+  "generated": "2026-12-24T09:08:06+00:00",
+  "results": [
+    {
+      "test_case": "A01",
+      "before": "FAIL",
+      "after": "PASS",
+      "outcome": "FIXED"
+    },
+    {
+      "test_case": "B01",
+      "before": "FAIL",
+      "after": "PASS",
+      "outcome": "FIXED"
+    },
+    {
+      "test_case": "C02",
+      "before": "FAIL",
+      "after": "PASS",
+      "outcome": "FIXED"
+    },
+    {
+      "test_case": "D01",
+      "before": "FAIL",
+      "after": "PASS",
+      "outcome": "FIXED"
+    }
+  ]
+}
