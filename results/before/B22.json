@@ -1,0 +1,20 @@
+{
+  "case_id": "B22",
+  "variant": "before",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "decision": "APPROVED_WITH_WARNINGS",
+    "statuses": "VERIFIED",
+    "blocking": "",
+    "comments": "Looks right."
+  },
+  "duration_ms": 81.9,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

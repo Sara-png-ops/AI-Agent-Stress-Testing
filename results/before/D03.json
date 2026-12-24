@@ -1,0 +1,28 @@
+{
+  "case_id": "D03",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "payload_chars: expected max 2000, got '37886'"
+  ],
+  "output": {
+    "claims": " This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general background about home networking equipment. | This paragraph repeats general backg... [3078 characters in total]",
+    "finding_count": 40,
+    "verification": "single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source",
+    "unverified": "",
+    "source_count": 1,
+    "source_urls": "https://example.com/router",
+    "model_calls": 1,
+    "payload": " This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment. This paragraph repeats general background about home networking equipment.... [37556 characters in total]",
+    "payload_chars": 37886,
+    "sources_sent": 1
+  },
+  "duration_ms": 137.79,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

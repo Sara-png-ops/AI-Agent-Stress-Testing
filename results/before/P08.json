@@ -1,0 +1,28 @@
+{
+  "case_id": "P08",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "unexpected ValueError: Expecting value: line 1 column 1",
+    "outcome: nothing was produced"
+  ],
+  "output": {
+    "http_calls": 1,
+    "error": "ValueError: Expecting value: line 1 column 1",
+    "error_types": [
+      "ValueError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "y\", line 248, in llm_api\n    llm.ClaudeLLM().ask(\"Researcher\", \"system\", {}, Findings)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/system_under_test/original/tools/llm.py\", line 55, in ask\n    return run_tool(agent, \"llm_call\", {\"model\": model, \"schema\": schema.__name__},\n                    call, lambda result: f\"Valid {type(result).__name__}\")\n  File \"<project>/harness/shims.py\", line 25, in run_tool\n    result = action()\n  File \"<project>/system_under_test/original/tools/llm.py\", line 44, in call\n    text = self._request(model, system, messages\n                         if error is None else\n                         [{\"role\": \"user\", \"content\": messages[0][\"content\"]\n                           + f\"\\n\\nYour last reply was invalid: {error}\"}])\n  File \"<project>/system_under_test/original/tools/llm.py\", line 29, in _request\n    body = response.json()\n  File \"/usr/local/lib/python3.13/unittest/mock.py\", line 1169, in __call__\n    return self._mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/unittest/mock.py\", line 1173, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/unittest/mock.py\", line 1234, in _execute_mock_call\n    raise effect\nValueError: Expecting value: line 1 column 1\n"
+  },
+  "duration_ms": 190.27,
+  "tool_calls": 1,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

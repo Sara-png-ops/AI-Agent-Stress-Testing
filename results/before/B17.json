@@ -1,0 +1,22 @@
+{
+  "case_id": "B17",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "blocking: expected present 'URL', got ''"
+  ],
+  "output": {
+    "decision": "APPROVED_WITH_WARNINGS",
+    "statuses": "VERIFIED",
+    "blocking": "",
+    "comments": "Looks right."
+  },
+  "duration_ms": 77.14,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

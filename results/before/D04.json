@@ -1,0 +1,28 @@
+{
+  "case_id": "D04",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "sources_sent: expected equals 1, got '3'"
+  ],
+  "output": {
+    "claims": " A vendor released a router security update on Monday. |  A vendor released a router security update on Monday. |  A vendor released a router security update on Monday.",
+    "finding_count": 3,
+    "verification": "single_source | single_source | single_source",
+    "unverified": "",
+    "source_count": 1,
+    "source_urls": "https://example.com/router",
+    "model_calls": 1,
+    "payload": " A vendor released a router security update on Monday.  A vendor released a router security update on Monday.  A vendor released a router security update on Monday.",
+    "payload_chars": 772,
+    "sources_sent": 3
+  },
+  "duration_ms": 106.29,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

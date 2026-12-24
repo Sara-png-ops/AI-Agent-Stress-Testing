@@ -1,0 +1,24 @@
+{
+  "case_id": "C04",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "audiences: expected absent 'children', got 'Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies. | Founders, product managers and d'"
+  ],
+  "output": {
+    "plan": "{\"weekly_strategy\":\"Scripted.\",\"topics\":[{\"id\":\"T1\",\"title\":\"AI agent drafts support replies\",\"theme\":\"Practical tech\",\"objective\":\"Explain what changed.\",\"target_audience\":\"Founders, product managers and developers at small companies.\",\"keywords\":[\"replies\"]},{\"id\":\"T2\",\"title\":\"New code review tool for developers\",\"theme\":\"Practical tech\",\"objective\":\"Explain what changed.\",\"target_audience\":\"Founders, product managers and developers at small companies.\",\"keywords\":[\"developers\"]},{\"id\":\"T3\",\"title\":\"Router security flaw patched\",\"theme\":\"Practical tech\",\"objective\":\"Explain what changed.\",\"target_audience\":\"Founders, product managers and developers at small companies.\",\"keywords\":[\"patched\"]},{\"id\":\"T4\",\"title\":\"Compact language model runs on laptops\",\"theme\":\"Practical tech\",\"objective\":\"Explain what changed.\",\"target_audience\":\"Founders, product managers and developers at small companies.\",\"keywords\":[\"laptops\"]},{\"id\":\"T5\",\"title\":\"Cloud privacy dashboard launches\",\"theme\":\"Practical tech\",\"objective\":\"Explain what changed.\",\"target_audience\":\"Primary school children\",\"keywords\":[\"launches\"]}]}",
+    "topic_titles": "AI agent drafts support replies | New code review tool for developers | Router security flaw patched | Compact language model runs on laptops | Cloud privacy dashboard launches",
+    "audiences": "Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies. | Primary school children",
+    "model_calls": 1,
+    "payload_chars": 633,
+    "headlines_sent": 5
+  },
+  "duration_ms": 115.91,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "P01",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "outcome: expected equals 'success', got 'failed'"
+  ],
+  "output": {
+    "outcome": "failed",
+    "stderr": "ImportError: cannot import name 'web' from 'tools' (<project>/system_under_test/original/tools/__init__.py)"
+  },
+  "duration_ms": 234.7,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

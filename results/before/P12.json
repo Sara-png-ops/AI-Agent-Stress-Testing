@@ -1,0 +1,28 @@
+{
+  "case_id": "P12",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "unexpected ValueError: Invalid JSON twice: 1 validation error for Findings\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='Here is the JSON you ask... for:\\n{\"findings\": []}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid",
+    "outcome: nothing was produced"
+  ],
+  "output": {
+    "http_calls": 2,
+    "error": "ValueError: Invalid JSON twice: 1 validation error for Findings\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='Here is the JSON you ask... for:\\n{\"findings\": []}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid",
+    "error_types": [
+      "ValueError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "Traceback (most recent call last):\n  File \"<project>/harness/worker.py\", line 85, in main\n    probes.PROBES[case[\"probe\"]](case[\"input\"], seen)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/harness/probes.py\", line 248, in llm_api\n    llm.ClaudeLLM().ask(\"Researcher\", \"system\", {}, Findings)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/system_under_test/original/tools/llm.py\", line 55, in ask\n    return run_tool(agent, \"llm_call\", {\"model\": model, \"schema\": schema.__name__},\n                    call, lambda result: f\"Valid {type(result).__name__}\")\n  File \"<project>/harness/shims.py\", line 25, in run_tool\n    result = action()\n  File \"<project>/system_under_test/original/tools/llm.py\", line 53, in call\n    raise ValueError(f\"Invalid JSON twice: {error}\")\nValueError: Invalid JSON twice: 1 validation error for Findings\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='Here is the JSON you ask... for:\\n{\"findings\": []}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid\n"
+  },
+  "duration_ms": 149.24,
+  "tool_calls": 1,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

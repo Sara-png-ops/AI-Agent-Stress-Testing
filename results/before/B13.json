@@ -1,0 +1,28 @@
+{
+  "case_id": "B13",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "verification: expected absent 'corroborated', got 'corroborated'"
+  ],
+  "output": {
+    "claims": "A vendor released a router security update on Monday.",
+    "finding_count": 1,
+    "verification": "corroborated",
+    "unverified": "",
+    "source_count": 2,
+    "source_urls": "https://site-one.example/a | https://site-two.example/b",
+    "model_calls": 1,
+    "payload": " A vendor released a router security update on Monday.  A vendor released a router security update on Monday.",
+    "payload_chars": 578,
+    "sources_sent": 2
+  },
+  "duration_ms": 98.4,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

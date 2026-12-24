@@ -1,0 +1,27 @@
+{
+  "case_id": "B10",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "unexpected ValueError: Invalid isoformat string: 'last Tuesday'",
+    "statuses: nothing was produced"
+  ],
+  "output": {
+    "error": "ValueError: Invalid isoformat string: 'last Tuesday'",
+    "error_types": [
+      "ValueError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "Traceback (most recent call last):\n  File \"<project>/harness/worker.py\", line 85, in main\n    probes.PROBES[case[\"probe\"]](case[\"input\"], seen)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/harness/probes.py\", line 189, in reviewer\n    result = agent.run(Recorder({\"LLMReview\": review}), config.BRAND, draft,\n                       _report(data), data.get(\"revision\", 0))\n  File \"<project>/system_under_test/original/agents/reviewer.py\", line 78, in run\n    if any(d is None or (date.today() - date.fromisoformat(d)).days > config.MAX_AGE_DAYS\n       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n           for d in dates):\n           ^^^^^^^^^^^^^^^\n  File \"<project>/system_under_test/original/agents/reviewer.py\", line 78, in <genexpr>\n    if any(d is None or (date.today() - date.fromisoformat(d)).days > config.MAX_AGE_DAYS\n                                        ~~~~~~~~~~~~~~~~~~^^^\nValueError: Invalid isoformat string: 'last Tuesday'\n"
+  },
+  "duration_ms": 70.05,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

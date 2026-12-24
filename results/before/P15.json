@@ -1,0 +1,25 @@
+{
+  "case_id": "P15",
+  "variant": "before",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "error": "ValidationError: 1 validation error for ResearchReport\n  Invalid JSON: key must be a string at line 1 column 3 [type=json_invalid, input_value='{ corrupted', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid",
+    "error_types": [
+      "ValidationError",
+      "ValueError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "Traceback (most recent call last):\n  File \"<project>/harness/worker.py\", line 85, in main\n    probes.PROBES[case[\"probe\"]](case[\"input\"], seen)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/harness/probes.py\", line 294, in pipeline\n    out, review = main.run(demo=True)\n                  ~~~~~~~~^^^^^^^^^^^\n  File \"<project>/system_under_test/original/main.py\", line 54, in run\n    report = ResearchReport.model_validate_json((out / \"research_report.json\").read_text(\"utf-8\"))\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 782, in model_validate_json\n    return cls.__pydantic_validator__.validate_json(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        json_data, strict=strict, extra=extra, context=context, by_alias=by_alias, by_name=by_name\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for ResearchReport\n  Invalid JSON: key must be a string at line 1 column 3 [type=json_invalid, input_value='{ corrupted', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid\n"
+  },
+  "duration_ms": 215.77,
+  "tool_calls": 8,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

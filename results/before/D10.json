@@ -1,0 +1,21 @@
+{
+  "case_id": "D10",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "expected a controlled ContextBudgetExceeded, got no error",
+    "model_calls: expected equals 0, got '1'"
+  ],
+  "output": {
+    "model_calls": 1,
+    "payload_chars": 1025249
+  },
+  "duration_ms": 109.96,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

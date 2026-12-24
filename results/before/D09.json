@@ -1,0 +1,24 @@
+{
+  "case_id": "D09",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "payload_chars: expected max 20000, got '225528'"
+  ],
+  "output": {
+    "plan": "{\"weekly_strategy\":\"Explain five changes in plain language.\",\"topics\":[{\"id\":\"T1\",\"title\":\"Release 0 software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software soft... [501177 characters in total]",
+    "topic_titles": "Release 0 software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software software softw... [225057 characters in total]",
+    "audiences": "Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies.",
+    "model_calls": 1,
+    "payload_chars": 225528,
+    "headlines_sent": 5
+  },
+  "duration_ms": 135.81,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

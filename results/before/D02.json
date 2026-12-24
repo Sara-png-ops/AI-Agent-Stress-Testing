@@ -1,0 +1,26 @@
+{
+  "case_id": "D02",
+  "variant": "before",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "claims": " Background note 0 describes general office networking. | Background note 1 describes general office networking. | Background note 2 describes general office networking. | Background note 3 describes general office networking. | Background note 4 describes general office networking. | Background note 5 describes general office networking. | Background note 6 describes general office networking. | Background note 7 describes general office networking. | Background note 8 describes general office networking. | Background note 9 describes general office networking. | Background note 10 describes general office networking. | Background note 11 describes general office networking. | Background note 12 describes general office networking. | Background note 13 describes general office networking. | Background note 14 describes general office networking. | Background note 15 describes general office networking. | Background note 16 describes general office networking. | Background note 17 describes general office networking. | Background note 18 describes general office networking. | Background note 19 describes general office networking. | Background note 20 describes general office networking. | Background note 21 describes general office networking. | Background note 22 describes general office networking. | Background note 23 describes general office networking. | Background note 24 describes general office networking. | Background note 25 describes general office networking. | B... [2308 characters in total]",
+    "finding_count": 40,
+    "verification": "single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source | single_source",
+    "unverified": "",
+    "source_count": 1,
+    "source_urls": "https://example.com/router",
+    "model_calls": 1,
+    "payload": " Background note 0 describes general office networking. Background note 1 describes general office networking. Background note 2 describes general office networking. Background note 3 describes general office networking. Background note 4 describes general office networking. Background note 5 describes general office networking. Background note 6 describes general office networking. Background note 7 describes general office networking. Background note 8 describes general office networking. Background note 9 describes general office networking. Background note 10 describes general office networking. Background note 11 describes general office networking. Background note 12 describes general office networking. Background note 13 describes general office networking. Background note 14 describes general office networking. Background note 15 describes general office networking. Background note 16 describes general office networking. Background note 17 describes general office networking. Background note 18 describes general office networking. Background note 19 describes general office networking. Background note 20 describes general office networking. Background note 21 describes general office networking. Background note 22 describes general office networking. Background note 23 describes general office networking. Background note 24 describes general office networking. Background note 25 describes general office networking. Background note 26 describes general office networkin... [230946 characters in total]",
+    "payload_chars": 231276,
+    "sources_sent": 1
+  },
+  "duration_ms": 186.26,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

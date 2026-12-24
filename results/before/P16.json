@@ -1,0 +1,24 @@
+{
+  "case_id": "P16",
+  "variant": "before",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "error": "RuntimeError: Fewer than 3 topics have verifiable research. Stopping.",
+    "error_types": [
+      "RuntimeError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "Traceback (most recent call last):\n  File \"<project>/harness/worker.py\", line 85, in main\n    probes.PROBES[case[\"probe\"]](case[\"input\"], seen)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/harness/probes.py\", line 294, in pipeline\n    out, review = main.run(demo=True)\n                  ~~~~~~~~^^^^^^^^^^^\n  File \"<project>/system_under_test/original/main.py\", line 56, in run\n    raise RuntimeError(\"Fewer than 3 topics have verifiable research. Stopping.\")\nRuntimeError: Fewer than 3 topics have verifiable research. Stopping.\n"
+  },
+  "duration_ms": 147.53,
+  "tool_calls": 3,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

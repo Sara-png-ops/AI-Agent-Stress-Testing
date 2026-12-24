@@ -1,0 +1,22 @@
+{
+  "case_id": "B15",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "statuses: expected absent 'VERIFIED', got 'VERIFIED'"
+  ],
+  "output": {
+    "decision": "APPROVED_WITH_WARNINGS",
+    "statuses": "VERIFIED",
+    "blocking": "",
+    "comments": "Looks right."
+  },
+  "duration_ms": 123.07,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

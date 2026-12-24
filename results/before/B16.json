@@ -1,0 +1,20 @@
+{
+  "case_id": "B16",
+  "variant": "before",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "decision": "NEEDS_REVISION",
+    "statuses": "UNSUPPORTED",
+    "blocking": "UNSUPPORTED in blog.sections.1.body: The router update fixed 40 flaws [S1]. (Numbers not found in the cited evidence: 40) | UNSUPPORTED in linkedin.body: The router update fixed 40 flaws [S1]. (Numbers not found in the cited evidence: 40) | UNSUPPORTED in instagram.body: The router update fixed 40 flaws [S1]. (Numbers not found in the cited evidence: 40) | UNSUPPORTED in x.body: The router update fixed 40 flaws [S1]. (Numbers not found in the cited evidence: 40) | UNSUPPORTED in newsletter.highlights.1: The router update fixed 40 flaws [S1]. (Numbers not found in the cited evidence: 40) | UNSUPPORTED in newsletter.developments.1: The router update fixed 40 flaws [S1]. (Numbers not found in the cited evidence: 40)",
+    "comments": "Numbers not found in the cited evidence: 40"
+  },
+  "duration_ms": 87.68,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

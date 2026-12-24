@@ -1,0 +1,30 @@
+{
+  "case_id": "P07",
+  "variant": "before",
+  "status": "FAIL",
+  "problems": [
+    "expected a controlled RuntimeError, got Timeout: scripted timeout",
+    "http_calls: expected equals 3, got '1'"
+  ],
+  "output": {
+    "http_calls": 1,
+    "error": "Timeout: scripted timeout",
+    "error_types": [
+      "Timeout",
+      "RequestException",
+      "OSError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "-stress-testing/harness/worker.py\", line 85, in main\n    probes.PROBES[case[\"probe\"]](case[\"input\"], seen)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/harness/probes.py\", line 248, in llm_api\n    llm.ClaudeLLM().ask(\"Researcher\", \"system\", {}, Findings)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/system_under_test/original/tools/llm.py\", line 55, in ask\n    return run_tool(agent, \"llm_call\", {\"model\": model, \"schema\": schema.__name__},\n                    call, lambda result: f\"Valid {type(result).__name__}\")\n  File \"<project>/harness/shims.py\", line 25, in run_tool\n    result = action()\n  File \"<project>/system_under_test/original/tools/llm.py\", line 44, in call\n    text = self._request(model, system, messages\n                         if error is None else\n                         [{\"role\": \"user\", \"content\": messages[0][\"content\"]\n                           + f\"\\n\\nYour last reply was invalid: {error}\"}])\n  File \"<project>/system_under_test/original/tools/llm.py\", line 18, in _request\n    response = requests.post(\n        API_URL, timeout=300,\n    ...<2 lines>...\n              \"messages\": messages},\n    )\n  File \"<project>/harness/probes.py\", line 229, in post\n    raise requests.Timeout(\"scripted timeout\")\nrequests.exceptions.Timeout: scripted timeout\n"
+  },
+  "duration_ms": 158.97,
+  "tool_calls": 1,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}
