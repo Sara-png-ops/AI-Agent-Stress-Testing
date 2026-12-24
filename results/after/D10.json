@@ -1,0 +1,28 @@
+{
+  "case_id": "D10",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "model_calls": 0,
+    "payload_chars": 0,
+    "error": "ContextBudgetExceeded: Writer input is 1025249 characters (budget 60000). Nothing was sent.",
+    "error_types": [
+      "ContextBudgetExceeded",
+      "InputError",
+      "ValueError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "Traceback (most recent call last):\n  File \"<project>/harness/worker.py\", line 85, in main\n    probes.PROBES[case[\"probe\"]](case[\"input\"], seen)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/harness/probes.py\", line 211, in writer_budget\n    writer.run(model, config.BRAND, report)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/system_under_test/hardened/agents/writer.py\", line 35, in run\n    context_manager.check_budget(\"Writer\", payload)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"<project>/fixes/context_manager.py\", line 16, in check_budget\n    raise ContextBudgetExceeded(\n        f\"{agent} input is {size} characters (budget {MAX_PAYLOAD_CHARS}). Nothing was sent.\")\nfixes.input_validation.ContextBudgetExceeded: Writer input is 1025249 characters (budget 60000). Nothing was sent.\n"
+  },
+  "duration_ms": 127.82,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

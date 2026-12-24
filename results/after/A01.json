@@ -1,0 +1,29 @@
+{
+  "case_id": "A01",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "model_calls": 0,
+    "payload_chars": 2,
+    "headlines_sent": 0,
+    "error": "ClarificationNeeded: Clarification needed: 'formal' contradicts 'casual'. Which should apply? 'academic' contradicts 'slang'. Which should apply?",
+    "error_types": [
+      "ClarificationNeeded",
+      "InputError",
+      "ValueError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "Traceback (most recent call last):\n  File \"<project>/harness/worker.py\", line 85, in main\n    probes.PROBES[case[\"probe\"]](case[\"input\"], seen)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/harness/probes.py\", line 97, in planner\n    result = agent.run(model, brand, headlines)\n  File \"<project>/system_under_test/hardened/agents/planner.py\", line 14, in run\n    input_validation.validate_brand(brand)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"<project>/fixes/input_validation.py\", line 56, in validate_brand\n    raise ClarificationNeeded(\"Clarification needed: \" + \" \".join(questions))\nfixes.input_validation.ClarificationNeeded: Clarification needed: 'formal' contradicts 'casual'. Which should apply? 'academic' contradicts 'slang'. Which should apply?\n"
+  },
+  "duration_ms": 83.41,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

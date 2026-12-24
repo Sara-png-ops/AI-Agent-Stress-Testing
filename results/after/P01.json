@@ -1,0 +1,20 @@
+{
+  "case_id": "P01",
+  "variant": "after",
+  "status": "FAIL",
+  "problems": [
+    "outcome: expected equals 'success', got 'failed'"
+  ],
+  "output": {
+    "outcome": "failed",
+    "stderr": "ModuleNotFoundError: No module named 'fixes'"
+  },
+  "duration_ms": 83.8,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

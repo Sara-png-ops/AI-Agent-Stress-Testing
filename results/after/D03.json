@@ -1,0 +1,26 @@
+{
+  "case_id": "D03",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "claims": "This paragraph repeats general background about home networking equipment. | The router security update closes a remote access flaw.",
+    "finding_count": 2,
+    "verification": "single_source | single_source",
+    "unverified": "There is no author recorded for https://example.com/router",
+    "source_count": 1,
+    "source_urls": "https://example.com/router",
+    "model_calls": 1,
+    "payload": "This paragraph repeats general background about home networking equipment. The router security update closes a remote access flaw.",
+    "payload_chars": 460,
+    "sources_sent": 1
+  },
+  "duration_ms": 135.76,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

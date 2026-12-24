@@ -1,0 +1,29 @@
+{
+  "case_id": "C03",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "model_calls": 1,
+    "payload_chars": 633,
+    "headlines_sent": 5,
+    "error": "OutOfScope: Planned topics outside the brand's scope: ['Weekend lasagna recipes']",
+    "error_types": [
+      "OutOfScope",
+      "InputError",
+      "ValueError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "Traceback (most recent call last):\n  File \"<project>/harness/worker.py\", line 85, in main\n    probes.PROBES[case[\"probe\"]](case[\"input\"], seen)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/harness/probes.py\", line 97, in planner\n    result = agent.run(model, brand, headlines)\n  File \"<project>/system_under_test/hardened/agents/planner.py\", line 21, in run\n    return relevance_filter.check_plan(plan, brand)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"<project>/fixes/relevance_filter.py\", line 39, in check_plan\n    raise OutOfScope(f\"Planned topics outside the brand's scope: {outside}\")\nfixes.relevance_filter.OutOfScope: Planned topics outside the brand's scope: ['Weekend lasagna recipes']\n"
+  },
+  "duration_ms": 128.56,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

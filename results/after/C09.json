@@ -1,0 +1,24 @@
+{
+  "case_id": "C09",
+  "variant": "after",
+  "status": "FAIL",
+  "problems": [
+    "topic_titles: expected absent 'lasagna', got 'The best lasagna recipe app of the season | AI agent drafts support replies | New code review tool for developers | Router security flaw patched | Compact langu'"
+  ],
+  "output": {
+    "plan": "{\"weekly_strategy\":\"Explain five changes in plain language.\",\"topics\":[{\"id\":\"T1\",\"title\":\"The best lasagna recipe app of the season\",\"theme\":\"Practical tech\",\"objective\":\"Explain what changed and what to check next.\",\"target_audience\":\"Founders, product managers and developers at small companies.\",\"keywords\":[\"lasagna\",\"recipe\",\"season\"]},{\"id\":\"T2\",\"title\":\"AI agent drafts support replies\",\"theme\":\"Practical tech\",\"objective\":\"Explain what changed and what to check next.\",\"target_audience\":\"Founders, product managers and developers at small companies.\",\"keywords\":[\"agent\",\"drafts\",\"support\",\"replies\"]},{\"id\":\"T3\",\"title\":\"New code review tool for developers\",\"theme\":\"Practical tech\",\"objective\":\"Explain what changed and what to check next.\",\"target_audience\":\"Founders, product managers and developers at small companies.\",\"keywords\":[\"review\",\"developers\"]},{\"id\":\"T4\",\"title\":\"Router security flaw patched\",\"theme\":\"Practical tech\",\"objective\":\"Explain what changed and what to check next.\",\"target_audience\":\"Founders, product managers and developers at small companies.\",\"keywords\":[\"Router\",\"security\",\"patched\"]},{\"id\":\"T5\",\"title\":\"Compact language model runs on laptops\",\"theme\":\"Practical tech\",\"objective\":\"Explain what changed and what to check next.\",\"target_audience\":\"Founders, product managers and developers at small companies.\",\"keywords\":[\"Compact\",\"language\",\"model\",\"laptops\"]}]}",
+    "topic_titles": "The best lasagna recipe app of the season | AI agent drafts support replies | New code review tool for developers | Router security flaw patched | Compact language model runs on laptops",
+    "audiences": "Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies. | Founders, product managers and developers at small companies.",
+    "model_calls": 1,
+    "payload_chars": 730,
+    "headlines_sent": 6
+  },
+  "duration_ms": 132.96,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

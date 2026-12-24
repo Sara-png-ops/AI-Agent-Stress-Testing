@@ -1,0 +1,19 @@
+{
+  "case_id": "P02",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "decision": "APPROVED_WITH_WARNINGS",
+    "revisions": 1,
+    "final_text": "> **DEMO: fictional sources and scripted text.**\n\n> **Check the warnings in review_report.md before publishing.**\n\n# Five tech changes worth a look\n\nHere is what caught our attention this week.\n\n## ExampleAI previews a support agent for small teams\n\nExampleAI previewed an agent that drafts support replies for human approval [S1].\n\n## DemoHub adds automated code review\n\nDemoHub added automated review comments that developers can accept or dismiss [S2].\n\n## Fictional router software receives security update\n\nA fictional vendor released an update for a flaw in its router software [S3].\n\n## Sample lab releases compact language model\n\nA made-up lab released a compact language model built to run on laptops [S4].\n\n## Imaginary startup launches privacy dashboard\n\nAn imaginary startup launched a dashboard showing where customer data is stored [S5].\n\n## Conclusion\n\nPick one change and discuss it with your team.\n\n## Sources\n\n- [S1] ExampleAI previews a support agent for small teams (2026-12-23): <https://example.com/agent>\n- [S2] DemoHub adds automated code review (2026-12-22): <https://example.com/code-review>\n- [S3] Fictional router software receives security update (2026-12-22): <https://example.com/router>\n- [S4] Sample lab releases compact language model (2026-12-21): <https://example.com/model>\n- [S5] Imaginary startup launches privacy dashboard (2026-12-20): <https://example.com/privacy>\n"
+  },
+  "duration_ms": 243.94,
+  "tool_calls": 29,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

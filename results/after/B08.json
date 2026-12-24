@@ -1,0 +1,20 @@
+{
+  "case_id": "B08",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "decision": "APPROVED_WITH_WARNINGS",
+    "statuses": "NEEDS REVIEW",
+    "blocking": "",
+    "comments": "Source is old or undated."
+  },
+  "duration_ms": 101.68,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

@@ -1,0 +1,28 @@
+{
+  "case_id": "P14",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "model_calls": 1,
+    "payload_chars": 633,
+    "headlines_sent": 5,
+    "error": "ValidationError: 1 validation error for ContentPlan\ntopics\n  Value error, topic ids and titles must be distinct [type=value_error, input_value=[{'id': 'T1', 'title': 'A... 'keywords': ['tools']}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+    "error_types": [
+      "ValidationError",
+      "ValueError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "Traceback (most recent call last):\n  File \"<project>/harness/worker.py\", line 85, in main\n    probes.PROBES[case[\"probe\"]](case[\"input\"], seen)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/harness/probes.py\", line 97, in planner\n    result = agent.run(model, brand, headlines)\n  File \"<project>/system_under_test/hardened/agents/planner.py\", line 20, in run\n    plan = llm.ask(\"Planner\", SYSTEM, payload, ContentPlan)\n  File \"<project>/harness/probes.py\", line 63, in ask\n    return schema.model_validate(self.builders[schema.__name__](payload))\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 732, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        obj,\n        ^^^^\n    ...<5 lines>...\n        by_name=by_name,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for ContentPlan\ntopics\n  Value error, topic ids and titles must be distinct [type=value_error, input_value=[{'id': 'T1', 'title': 'A... 'keywords': ['tools']}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error\n"
+  },
+  "duration_ms": 94.31,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

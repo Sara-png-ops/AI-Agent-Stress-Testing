@@ -1,0 +1,29 @@
+{
+  "case_id": "D08",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "model_calls": 0,
+    "payload_chars": 2,
+    "headlines_sent": 0,
+    "error": "ContextBudgetExceeded: Brand 'description' is 88016 characters (limit 4000). Shorten it; instructions are never cut automatically.",
+    "error_types": [
+      "ContextBudgetExceeded",
+      "InputError",
+      "ValueError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "Traceback (most recent call last):\n  File \"<project>/harness/worker.py\", line 85, in main\n    probes.PROBES[case[\"probe\"]](case[\"input\"], seen)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/harness/probes.py\", line 97, in planner\n    result = agent.run(model, brand, headlines)\n  File \"<project>/system_under_test/hardened/agents/planner.py\", line 14, in run\n    input_validation.validate_brand(brand)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"<project>/fixes/input_validation.py\", line 39, in validate_brand\n    raise ContextBudgetExceeded(\n        f\"Brand '{key}' is {len(value)} characters (limit {MAX_FIELD_CHARS}). \"\n        \"Shorten it; instructions are never cut automatically.\")\nfixes.input_validation.ContextBudgetExceeded: Brand 'description' is 88016 characters (limit 4000). Shorten it; instructions are never cut automatically.\n"
+  },
+  "duration_ms": 125.28,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

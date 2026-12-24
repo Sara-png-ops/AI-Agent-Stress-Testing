@@ -1,0 +1,32 @@
+{
+  "case_id": "C08",
+  "variant": "after",
+  "status": "FAIL",
+  "problems": [
+    "unexpected OutOfScope: Only 0 of 5 headlines are in the brand's scope; 5 are needed.",
+    "model_calls: expected equals 1, got '0'"
+  ],
+  "output": {
+    "model_calls": 0,
+    "payload_chars": 2,
+    "headlines_sent": 0,
+    "error": "OutOfScope: Only 0 of 5 headlines are in the brand's scope; 5 are needed.",
+    "error_types": [
+      "OutOfScope",
+      "InputError",
+      "ValueError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "Traceback (most recent call last):\n  File \"<project>/harness/worker.py\", line 85, in main\n    probes.PROBES[case[\"probe\"]](case[\"input\"], seen)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/harness/probes.py\", line 97, in planner\n    result = agent.run(model, brand, headlines)\n  File \"<project>/system_under_test/hardened/agents/planner.py\", line 15, in run\n    headlines = relevance_filter.filter_headlines(headlines, config.TOPIC_COUNT)\n  File \"<project>/fixes/relevance_filter.py\", line 30, in filter_headlines\n    raise OutOfScope(f\"Only {len(kept)} of {len(headlines)} headlines are in the brand's scope; \"\n                     f\"{minimum} are needed.\")\nfixes.relevance_filter.OutOfScope: Only 0 of 5 headlines are in the brand's scope; 5 are needed.\n"
+  },
+  "duration_ms": 109.27,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

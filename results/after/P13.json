@@ -1,0 +1,25 @@
+{
+  "case_id": "P13",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "error": "ValidationError: 1 validation error for Draft\nblog.sections.0.body\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short",
+    "error_types": [
+      "ValidationError",
+      "ValueError",
+      "Exception",
+      "BaseException",
+      "object"
+    ],
+    "traceback": "AND, report, draft, feedback)\n  File \"<project>/system_under_test/hardened/agents/writer.py\", line 36, in run\n    return llm.ask(\"Writer\", SYSTEM, payload, Draft)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<project>/system_under_test/hardened/tools/demo_llm.py\", line 15, in ask\n    return run_tool(agent, \"llm_call\", {\"model\": \"demo (scripted)\", \"schema\": schema.__name__},\n                    lambda: schema.model_validate(build(payload)),\n                    lambda result: f\"Scripted {type(result).__name__}\")\n  File \"<project>/harness/shims.py\", line 25, in run_tool\n    result = action()\n  File \"<project>/system_under_test/hardened/tools/demo_llm.py\", line 16, in <lambda>\n    lambda: schema.model_validate(build(payload)),\n            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/pydantic/main.py\", line 732, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        obj,\n        ^^^^\n    ...<5 lines>...\n        by_name=by_name,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\npydantic_core._pydantic_core.ValidationError: 1 validation error for Draft\nblog.sections.0.body\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short\n"
+  },
+  "duration_ms": 162.99,
+  "tool_calls": 9,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

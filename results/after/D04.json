@@ -1,0 +1,26 @@
+{
+  "case_id": "D04",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "claims": "A vendor released a router security update on Monday.",
+    "finding_count": 1,
+    "verification": "single_source",
+    "unverified": "There is no author recorded for https://example.com/router",
+    "source_count": 1,
+    "source_urls": "https://example.com/router",
+    "model_calls": 1,
+    "payload": "A vendor released a router security update on Monday.",
+    "payload_chars": 383,
+    "sources_sent": 1
+  },
+  "duration_ms": 92.65,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

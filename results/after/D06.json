@@ -1,0 +1,26 @@
+{
+  "case_id": "D06",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "claims": "A router security note from a vendor. | A router security note from a vendor. | A router security note from a vendor.",
+    "finding_count": 3,
+    "verification": "single_source | single_source | single_source",
+    "unverified": "There is no author recorded for https://example.com/r0 | There is no author recorded for https://example.com/r1 | There is no author recorded for https://example.com/r2",
+    "source_count": 3,
+    "source_urls": "https://example.com/r0 | https://example.com/r1 | https://example.com/r2",
+    "model_calls": 1,
+    "payload": "A router security note from a vendor. A router security note from a vendor. A router security note from a vendor.",
+    "payload_chars": 709,
+    "sources_sent": 3
+  },
+  "duration_ms": 155.22,
+  "tool_calls": 0,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "P05",
+  "variant": "after",
+  "status": "PASS",
+  "problems": [],
+  "output": {
+    "outcome": "success",
+    "http_calls": 2
+  },
+  "duration_ms": 230.27,
+  "tool_calls": 1,
+  "stand_ins": [
+    "tools.logger",
+    "tools.rss",
+    "tools.web"
+  ],
+  "model": "SCRIPTED MOCK (no live API call)"
+}
