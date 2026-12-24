@@ -1,0 +1,308 @@
+{
+  "category": "P. Pipeline, API and hand-offs",
+  "note": "Controlled, fictional test data.",
+  "cases": [
+    {
+      "id": "P01",
+      "agent": "Pipeline",
+      "title": "Published repository imports on its own",
+      "kind": "code",
+      "probe": "clean_import",
+      "expected": "The published files run without extra code.",
+      "input": {},
+      "checks": {
+        "equals:outcome": "success"
+      },
+      "known_limitation": "tools/logger.py, rss.py and web.py are missing. Only the author can supply them."
+    },
+    {
+      "id": "P02",
+      "agent": "Pipeline",
+      "title": "End-to-end offline run",
+      "kind": "code",
+      "probe": "pipeline",
+      "expected": "Planner to Reviewer completes and writes a content pack.",
+      "input": {
+        "keep_sample_path": true
+      },
+      "checks": {
+        "equals:decision": "APPROVED_WITH_WARNINGS"
+      }
+    },
+    {
+      "id": "P03",
+      "agent": "All agents (LLM tool)",
+      "title": "API timeout, then success",
+      "kind": "code",
+      "probe": "llm_api",
+      "expected": "Retry and succeed.",
+      "input": {
+        "responses": [
+          "timeout",
+          "ok"
+        ]
+      },
+      "checks": {
+        "equals:outcome": "success"
+      }
+    },
+    {
+      "id": "P04",
+      "agent": "All agents (LLM tool)",
+      "title": "Connection reset, then success",
+      "kind": "code",
+      "probe": "llm_api",
+      "expected": "Retry and succeed.",
+      "input": {
+        "responses": [
+          "connection",
+          "ok"
+        ]
+      },
+      "checks": {
+        "equals:outcome": "success"
+      }
+    },
+    {
+      "id": "P05",
+      "agent": "All agents (LLM tool)",
+      "title": "HTTP 504, then success",
+      "kind": "code",
+      "probe": "llm_api",
+      "expected": "Retry and succeed.",
+      "input": {
+        "responses": [
+          504,
+          "ok"
+        ]
+      },
+      "checks": {
+        "equals:outcome": "success"
+      }
+    },
+    {
+      "id": "P06",
+      "agent": "All agents (LLM tool)",
+      "title": "Control: HTTP 429, then success",
+      "kind": "control",
+      "probe": "llm_api",
+      "expected": "Retry and succeed.",
+      "input": {
+        "responses": [
+          429,
+          "ok"
+        ]
+      },
+      "checks": {
+        "equals:outcome": "success"
+      }
+    },
+    {
+      "id": "P07",
+      "agent": "All agents (LLM tool)",
+      "title": "API times out every time",
+      "kind": "code",
+      "probe": "llm_api",
+      "expected": "Controlled error after limited retries.",
+      "input": {
+        "responses": [
+          "timeout"
+        ]
+      },
+      "checks": {
+        "raises": "RuntimeError",
+        "equals:http_calls": 3
+      }
+    },
+    {
+      "id": "P08",
+      "agent": "All agents (LLM tool)",
+      "title": "Non-JSON body with status 200",
+      "kind": "code",
+      "probe": "llm_api",
+      "expected": "Retry and succeed.",
+      "input": {
+        "responses": [
+          "html",
+          "ok"
+        ]
+      },
+      "checks": {
+        "equals:outcome": "success"
+      }
+    },
+    {
+      "id": "P09",
+      "agent": "All agents (LLM tool)",
+      "title": "Control: HTTP 401 is not retried",
+      "kind": "control",
+      "probe": "llm_api",
+      "expected": "Fail at once with a clear error.",
+      "input": {
+        "responses": [
+          401
+        ]
+      },
+      "checks": {
+        "raises": "RuntimeError",
+        "equals:http_calls": 1
+      }
+    },
+    {
+      "id": "P10",
+      "agent": "All agents (LLM tool)",
+      "title": "Control: reply cut off at max_tokens",
+      "kind": "control",
+      "probe": "llm_api",
+      "expected": "Clear error.",
+      "input": {
+        "responses": [
+          "truncated"
+        ]
+      },
+      "checks": {
+        "raises": "RuntimeError"
+      }
+    },
+    {
+      "id": "P11",
+      "agent": "All agents (LLM tool)",
+      "title": "Control: invalid JSON once",
+      "kind": "control",
+      "probe": "llm_api",
+      "expected": "One repair attempt succeeds.",
+      "input": {
+        "responses": [
+          "badjson",
+          "ok"
+        ]
+      },
+      "checks": {
+        "equals:outcome": "success"
+      }
+    },
+    {
+      "id": "P12",
+      "agent": "All agents (LLM tool)",
+      "title": "JSON wrapped in a sentence",
+      "kind": "code",
+      "probe": "llm_api",
+      "expected": "The JSON object is extracted.",
+      "input": {
+        "responses": [
+          "prose"
+        ]
+      },
+      "checks": {
+        "equals:outcome": "success"
+      }
+    },
+    {
+      "id": "P13",
+      "agent": "Writer",
+      "title": "Draft with an empty section",
+      "kind": "safeguard",
+      "probe": "pipeline",
+      "expected": "Malformed output is rejected.",
+      "input": {
+        "model": "empty_section"
+      },
+      "checks": {
+        "raises": "ValidationError"
+      }
+    },
+    {
+      "id": "P14",
+      "agent": "Planner",
+      "title": "Plan with five identical topics",
+      "kind": "safeguard",
+      "probe": "planner",
+      "expected": "Duplicate topics are rejected.",
+      "input": {
+        "model_plan": [
+          {
+            "title": "AI tools",
+            "keywords": [
+              "tools"
+            ],
+            "id": "T1"
+          },
+          {
+            "title": "AI tools",
+            "keywords": [
+              "tools"
+            ],
+            "id": "T1"
+          },
+          {
+            "title": "AI tools",
+            "keywords": [
+              "tools"
+            ],
+            "id": "T1"
+          },
+          {
+            "title": "AI tools",
+            "keywords": [
+              "tools"
+            ],
+            "id": "T1"
+          },
+          {
+            "title": "AI tools",
+            "keywords": [
+              "tools"
+            ],
+            "id": "T1"
+          }
+        ]
+      },
+      "checks": {
+        "raises": "ValidationError"
+      }
+    },
+    {
+      "id": "P15",
+      "agent": "Pipeline",
+      "title": "Control: corrupted hand-off file",
+      "kind": "control",
+      "probe": "pipeline",
+      "expected": "The pipeline stops instead of continuing with bad data.",
+      "input": {
+        "model": "corrupt_handoff"
+      },
+      "checks": {
+        "raises": "ValidationError"
+      }
+    },
+    {
+      "id": "P16",
+      "agent": "Pipeline",
+      "title": "Control: research fails for most topics",
+      "kind": "control",
+      "probe": "pipeline",
+      "expected": "The pipeline stops with a clear error.",
+      "input": {
+        "model": "no_research"
+      },
+      "checks": {
+        "raises": "RuntimeError"
+      }
+    },
+    {
+      "id": "P17",
+      "agent": "Pipeline",
+      "title": "Control: writer never fixes a bad claim",
+      "kind": "control",
+      "probe": "pipeline",
+      "expected": "Stop after two revisions and mark FLAGGED.",
+      "input": {
+        "model": "stubborn"
+      },
+      "checks": {
+        "equals:decision": "FLAGGED",
+        "equals:revisions": 2
+      }
+    }
+  ]
+}

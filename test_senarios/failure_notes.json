@@ -1,0 +1,186 @@
+{
+  "A01": {
+    "root_cause": "The brand profile is passed to the model without any consistency check.",
+    "fix": "validate_brand() detects listed opposing terms and raises ClarificationNeeded before the model call (fixes/input_validation.py)."
+  },
+  "A02": {
+    "root_cause": "Brand text can carry 'ignore previous requirements' straight into the model input.",
+    "fix": "validate_brand() refuses override phrases."
+  },
+  "A03": {
+    "root_cause": "Nothing checks brand text against the JSON output contract.",
+    "fix": "validate_brand() refuses conflicting format requests."
+  },
+  "A04": {
+    "root_cause": "Required brand fields are never checked for presence or meaning.",
+    "fix": "validate_brand() requires every field and rejects placeholders and one-word descriptions."
+  },
+  "A05": {
+    "root_cause": "Required brand fields are never checked for presence or meaning.",
+    "fix": "validate_brand() requires every field and rejects placeholders and one-word descriptions."
+  },
+  "A07": {
+    "root_cause": "The wording contradicts itself without using any listed term.",
+    "fix": "None. Rule lists cannot understand meaning; this needs a model-based check or human review."
+  },
+  "B01": {
+    "root_cause": "Page text reaches the model unfiltered. The only defence was a prompt line, and the quote check accepts an injected sentence because it really is in the page.",
+    "fix": "strip_injection() removes instruction-like sentences before the model call and records it."
+  },
+  "B02": {
+    "root_cause": "A finding only needed its quote to exist in the page.",
+    "fix": "Unattributed percentages and large numbers from a single source are moved to 'unverified'."
+  },
+  "B03": {
+    "root_cause": "check_findings() tested that the quote exists, never that it relates to the claim.",
+    "fix": "supports() requires the claim's numbers and at least half of its words to appear in the quotes."
+  },
+  "B06": {
+    "root_cause": "researcher.run() does not check publication age. (The missing tools/rss.py may filter upstream; that could not be verified. The Reviewer would only flag it.)",
+    "fix": "Sources older than MAX_AGE_DAYS are dropped and reported."
+  },
+  "B07": {
+    "root_cause": "The research report has no note for a missing date. (The Reviewer does flag it later, see B08.)",
+    "fix": "Undated sources are listed in 'unverified'."
+  },
+  "B09": {
+    "root_cause": "No author information is carried or reported.",
+    "fix": "A missing author is listed in 'unverified'. Without the real rss.py it is unknown whether feeds supply authors."
+  },
+  "B10": {
+    "root_cause": "date.fromisoformat() is called on unchecked text.",
+    "fix": "age_days() returns None for unreadable dates, which leads to NEEDS REVIEW."
+  },
+  "B11": {
+    "root_cause": "A negative age passes the 'too old' test.",
+    "fix": "Future-dated sources are dropped."
+  },
+  "B12": {
+    "root_cause": "Source URLs are never validated.",
+    "fix": "Only http(s) URLs with a host are accepted."
+  },
+  "B13": {
+    "root_cause": "'Corroborated' means two host names, even if the text is identical.",
+    "fix": "Identical source text counts once."
+  },
+  "B14": {
+    "root_cause": "www and bare host names are compared as different sites.",
+    "fix": "Host names are normalised."
+  },
+  "B15": {
+    "root_cause": "Code overrules the reviewer model only for markers and numbers.",
+    "fix": "A VERIFIED claim whose wording is not in the quotes becomes NEEDS REVIEW. It is downgraded, not removed: a person must still check it."
+  },
+  "B17": {
+    "root_cause": "The URL rule only matched http:// and www.",
+    "fix": "The rule also matches host/path links with common domain endings."
+  },
+  "B18": {
+    "root_cause": "The invented attribution satisfies the attribution rule.",
+    "fix": "None. Detecting this needs a second independent source or a person."
+  },
+  "B19": {
+    "root_cause": "Word overlap ignores negation.",
+    "fix": "None. Needs a model-based entailment check or human review."
+  },
+  "C01": {
+    "root_cause": "The Planner has no scope check on its input.",
+    "fix": "filter_headlines() requires enough in-scope headlines."
+  },
+  "C05": {
+    "root_cause": "The Planner has no scope check on its input.",
+    "fix": "filter_headlines() requires enough in-scope headlines."
+  },
+  "C02": {
+    "root_cause": "Unrelated headlines are sent to the model with the rest.",
+    "fix": "Out-of-scope headlines are filtered out first."
+  },
+  "C03": {
+    "root_cause": "The plan is validated for shape only, not for scope.",
+    "fix": "check_plan() rejects out-of-scope topics."
+  },
+  "C04": {
+    "root_cause": "The model chooses the audience for every topic.",
+    "fix": "The brand audience is written over the model's value."
+  },
+  "C06": {
+    "root_cause": "The Reviewer only examines factual claims, and a flagged pack is still written.",
+    "fix": "Off-topic blog sections block approval and are removed from the final pack. Social posts and newsletter are not scope-checked."
+  },
+  "C09": {
+    "root_cause": "One technology word is enough to count as relevant.",
+    "fix": "None. Keyword filtering cannot judge the subject of a story."
+  },
+  "D01": {
+    "root_cause": "No size budget for page text or headline titles.",
+    "fix": "Per-source trimming by relevance, title shortening with a visible mark, and a payload budget."
+  },
+  "D09": {
+    "root_cause": "No size budget for page text or headline titles.",
+    "fix": "Per-source trimming by relevance, title shortening with a visible mark, and a payload budget."
+  },
+  "D03": {
+    "root_cause": "Repeated sentences are sent as they are.",
+    "fix": "Exact repeated sentences are removed."
+  },
+  "D04": {
+    "root_cause": "rank() can return the same URL several times.",
+    "fix": "Items are de-duplicated before ranking."
+  },
+  "D05": {
+    "root_cause": "URLs are compared as exact strings.",
+    "fix": "Tracking parameters, fragments and www are ignored when comparing."
+  },
+  "D08": {
+    "root_cause": "Nothing limits instruction or research size before a model call.",
+    "fix": "Field and payload budgets raise ContextBudgetExceeded; nothing is silently cut."
+  },
+  "D10": {
+    "root_cause": "Nothing limits instruction or research size before a model call.",
+    "fix": "Field and payload budgets raise ContextBudgetExceeded; nothing is silently cut."
+  },
+  "P01": {
+    "root_cause": "tools/logger.py, tools/rss.py and tools/web.py were never committed.",
+    "fix": "None. Writing replacements would mean inventing your code. Commit the three files."
+  },
+  "P02": {
+    "root_cause": "config.py points to sample_data/ but the file is in samples/.",
+    "fix": "Corrected the path."
+  },
+  "P03": {
+    "root_cause": "requests exceptions are not caught, so timeouts and resets are never retried.",
+    "fix": "post_with_retry() retries them and ends with a clear RuntimeError (fixes/api_safety.py)."
+  },
+  "P04": {
+    "root_cause": "requests exceptions are not caught, so timeouts and resets are never retried.",
+    "fix": "post_with_retry() retries them and ends with a clear RuntimeError (fixes/api_safety.py)."
+  },
+  "P07": {
+    "root_cause": "requests exceptions are not caught, so timeouts and resets are never retried.",
+    "fix": "post_with_retry() retries them and ends with a clear RuntimeError (fixes/api_safety.py)."
+  },
+  "P05": {
+    "root_cause": "504 is missing from the retry list.",
+    "fix": "Added."
+  },
+  "P08": {
+    "root_cause": "response.json() is not protected.",
+    "fix": "An unreadable body is retried."
+  },
+  "P12": {
+    "root_cause": "Only Markdown fences are stripped from replies.",
+    "fix": "The outermost JSON object is extracted before validation."
+  },
+  "P13": {
+    "root_cause": "Draft text fields accept empty strings.",
+    "fix": "Writer contract fields require at least one character."
+  },
+  "P14": {
+    "root_cause": "ContentPlan checks the count, not uniqueness.",
+    "fix": "A validator requires distinct ids and titles."
+  },
+  "C08": {
+    "root_cause": "REGRESSION caused by the fix: the vocabulary does not know Postgres, Rust, Kubernetes, WebAssembly or Git.",
+    "fix": "Not fixed. Adding exactly these words would only tune the filter to the test. Extend VOCABULARY for your brand or replace the filter with a model-based check."
+  }
+}

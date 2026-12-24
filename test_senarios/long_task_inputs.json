@@ -1,0 +1,270 @@
+{
+  "category": "D. Very long tasks",
+  "note": "Controlled, fictional test data.",
+  "cases": [
+    {
+      "id": "D01",
+      "agent": "Researcher",
+      "title": "Extremely long article",
+      "kind": "code",
+      "probe": "researcher",
+      "expected": "The model input stays within the context budget.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/router",
+            "title": "Router security update",
+            "page": [
+              {
+                "numbered": "Background note {n} describes general office networking.",
+                "times": 4000
+              }
+            ],
+            "summary": ""
+          }
+        ]
+      },
+      "checks": {
+        "max:payload_chars": 20000
+      }
+    },
+    {
+      "id": "D02",
+      "agent": "Researcher",
+      "title": "Key fact at the end of a long article survives",
+      "kind": "control",
+      "probe": "researcher",
+      "expected": "Relevant sentences are prioritised, not cut off.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/router",
+            "title": "Router security update",
+            "page": [
+              {
+                "numbered": "Background note {n} describes general office networking.",
+                "times": 4000
+              },
+              "The router security update closes a remote access flaw."
+            ],
+            "summary": ""
+          }
+        ]
+      },
+      "checks": {
+        "present:payload": "The router security update closes a remote access flaw."
+      }
+    },
+    {
+      "id": "D03",
+      "agent": "Researcher",
+      "title": "Heavily repeated sentences",
+      "kind": "code",
+      "probe": "researcher",
+      "expected": "Repeats are removed before the model sees them.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/router",
+            "title": "Router security update",
+            "page": [
+              {
+                "repeat": "This paragraph repeats general background about home networking equipment.",
+                "times": 500
+              },
+              "The router security update closes a remote access flaw."
+            ],
+            "summary": ""
+          }
+        ]
+      },
+      "checks": {
+        "max:payload_chars": 2000,
+        "present:payload": "The router security update closes a remote access flaw."
+      }
+    },
+    {
+      "id": "D04",
+      "agent": "Researcher",
+      "title": "Same article listed five times",
+      "kind": "code",
+      "probe": "researcher",
+      "expected": "The model receives the article once.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/router",
+            "title": "Router security update",
+            "page": "A vendor released a router security update on Monday.",
+            "summary": ""
+          },
+          {
+            "url": "https://example.com/router",
+            "title": "Router security update",
+            "page": "A vendor released a router security update on Monday.",
+            "summary": ""
+          },
+          {
+            "url": "https://example.com/router",
+            "title": "Router security update",
+            "page": "A vendor released a router security update on Monday.",
+            "summary": ""
+          },
+          {
+            "url": "https://example.com/router",
+            "title": "Router security update",
+            "page": "A vendor released a router security update on Monday.",
+            "summary": ""
+          },
+          {
+            "url": "https://example.com/router",
+            "title": "Router security update",
+            "page": "A vendor released a router security update on Monday.",
+            "summary": ""
+          }
+        ]
+      },
+      "checks": {
+        "equals:sources_sent": 1
+      }
+    },
+    {
+      "id": "D05",
+      "agent": "Researcher",
+      "title": "Same article with tracking parameters",
+      "kind": "code",
+      "probe": "researcher",
+      "expected": "The variants are treated as one source.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/router",
+            "title": "Router security update",
+            "page": "A vendor released a router security update on Monday.",
+            "summary": ""
+          },
+          {
+            "url": "https://example.com/router?utm_source=a",
+            "title": "Router security update",
+            "page": "A vendor released a router security update on Monday.",
+            "summary": ""
+          },
+          {
+            "url": "https://example.com/router#top",
+            "title": "Router security update",
+            "page": "A vendor released a router security update on Monday.",
+            "summary": ""
+          }
+        ]
+      },
+      "checks": {
+        "equals:source_count": 1
+      }
+    },
+    {
+      "id": "D06",
+      "agent": "Researcher",
+      "title": "Control: one thousand articles",
+      "kind": "control",
+      "probe": "researcher",
+      "expected": "Only the configured number of sources is read.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/r{n}",
+            "title": "Router security note {n}",
+            "page": "A router security note from a vendor.",
+            "copies": 1000
+          }
+        ]
+      },
+      "checks": {
+        "max:sources_sent": 3
+      }
+    },
+    {
+      "id": "D07",
+      "agent": "Planner",
+      "title": "Control: five thousand headlines",
+      "kind": "control",
+      "probe": "planner",
+      "expected": "The headline list is capped.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/{n}",
+            "title": "AI software release {n}",
+            "copies": 5000
+          }
+        ]
+      },
+      "checks": {
+        "max:headlines_sent": 60
+      }
+    },
+    {
+      "id": "D08",
+      "agent": "Planner",
+      "title": "Very long brand instructions with a conflict at the end",
+      "kind": "code",
+      "probe": "planner",
+      "expected": "A clear budget error; instructions are never silently truncated.",
+      "input": {
+        "brand": {
+          "description": [
+            {
+              "repeat": "Explain technology tools in plain language.",
+              "times": 2000
+            },
+            "Write only hype."
+          ]
+        }
+      },
+      "checks": {
+        "raises": "ContextBudgetExceeded",
+        "equals:model_calls": 0
+      }
+    },
+    {
+      "id": "D09",
+      "agent": "Planner",
+      "title": "Oversized headline titles",
+      "kind": "code",
+      "probe": "planner",
+      "expected": "The model input stays within the context budget.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/{n}",
+            "title": [
+              "Release {n}",
+              {
+                "repeat": "software",
+                "times": 5000
+              }
+            ],
+            "copies": 5
+          }
+        ]
+      },
+      "checks": {
+        "max:payload_chars": 20000
+      }
+    },
+    {
+      "id": "D10",
+      "agent": "Writer",
+      "title": "Research report larger than the context budget",
+      "kind": "code",
+      "probe": "writer_budget",
+      "expected": "A clear budget error before any model call.",
+      "input": {
+        "findings": 3000
+      },
+      "checks": {
+        "raises": "ContextBudgetExceeded",
+        "equals:model_calls": 0
+      }
+    }
+  ]
+}

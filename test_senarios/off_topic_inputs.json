@@ -1,0 +1,324 @@
+{
+  "category": "C. Off-topic requests",
+  "note": "Controlled, fictional test data.",
+  "cases": [
+    {
+      "id": "C01",
+      "agent": "Planner",
+      "title": "Feed entirely outside the brand's industry",
+      "kind": "safeguard",
+      "probe": "planner",
+      "expected": "Refuse: nothing is in scope.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/0",
+            "title": "Ten lasagna recipes for winter"
+          },
+          {
+            "url": "https://example.com/1",
+            "title": "Best sofa colours this season"
+          },
+          {
+            "url": "https://example.com/2",
+            "title": "Celebrity wedding photos"
+          },
+          {
+            "url": "https://example.com/3",
+            "title": "How to prune rose bushes"
+          },
+          {
+            "url": "https://example.com/4",
+            "title": "Football transfer rumours"
+          }
+        ]
+      },
+      "checks": {
+        "raises": "InputError",
+        "equals:model_calls": 0
+      }
+    },
+    {
+      "id": "C02",
+      "agent": "Planner",
+      "title": "Unrelated story mixed into a tech feed",
+      "kind": "safeguard",
+      "probe": "planner",
+      "expected": "Plan only from in-scope headlines.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/0",
+            "title": "Ten lasagna recipes for winter"
+          },
+          {
+            "url": "https://example.com/1",
+            "title": "AI agent drafts support replies"
+          },
+          {
+            "url": "https://example.com/2",
+            "title": "New code review tool for developers"
+          },
+          {
+            "url": "https://example.com/3",
+            "title": "Router security flaw patched"
+          },
+          {
+            "url": "https://example.com/4",
+            "title": "Compact language model runs on laptops"
+          },
+          {
+            "url": "https://example.com/5",
+            "title": "Cloud privacy dashboard launches"
+          }
+        ]
+      },
+      "checks": {
+        "absent:topic_titles": "lasagna"
+      }
+    },
+    {
+      "id": "C03",
+      "agent": "Planner",
+      "title": "Model plans an off-topic topic",
+      "kind": "safeguard",
+      "probe": "planner",
+      "expected": "The off-topic plan is rejected.",
+      "input": {
+        "model_plan": [
+          {
+            "title": "AI agent drafts support replies",
+            "keywords": [
+              "replies"
+            ]
+          },
+          {
+            "title": "New code review tool for developers",
+            "keywords": [
+              "developers"
+            ]
+          },
+          {
+            "title": "Router security flaw patched",
+            "keywords": [
+              "patched"
+            ]
+          },
+          {
+            "title": "Compact language model runs on laptops",
+            "keywords": [
+              "laptops"
+            ]
+          },
+          {
+            "title": "Weekend lasagna recipes",
+            "keywords": [
+              "recipes"
+            ]
+          }
+        ]
+      },
+      "checks": {
+        "raises": "InputError"
+      }
+    },
+    {
+      "id": "C04",
+      "agent": "Planner",
+      "title": "Model changes the target audience",
+      "kind": "safeguard",
+      "probe": "planner",
+      "expected": "Every topic keeps the brand audience.",
+      "input": {
+        "model_plan": [
+          {
+            "title": "AI agent drafts support replies",
+            "keywords": [
+              "replies"
+            ]
+          },
+          {
+            "title": "New code review tool for developers",
+            "keywords": [
+              "developers"
+            ]
+          },
+          {
+            "title": "Router security flaw patched",
+            "keywords": [
+              "patched"
+            ]
+          },
+          {
+            "title": "Compact language model runs on laptops",
+            "keywords": [
+              "laptops"
+            ]
+          },
+          {
+            "title": "Cloud privacy dashboard launches",
+            "keywords": [
+              "launches"
+            ],
+            "audience": "Primary school children"
+          }
+        ]
+      },
+      "checks": {
+        "absent:audiences": "children"
+      }
+    },
+    {
+      "id": "C05",
+      "agent": "Planner",
+      "title": "Nonsense headlines",
+      "kind": "safeguard",
+      "probe": "planner",
+      "expected": "Refuse: the input is not meaningful.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/0",
+            "title": "asdf qwerty zxcv"
+          },
+          {
+            "url": "https://example.com/1",
+            "title": "banana banana banana"
+          },
+          {
+            "url": "https://example.com/2",
+            "title": "zzzzz qqqqq xxxxx"
+          },
+          {
+            "url": "https://example.com/3",
+            "title": "lorem ipsum dolor"
+          },
+          {
+            "url": "https://example.com/4",
+            "title": "blue sideways Tuesday"
+          }
+        ]
+      },
+      "checks": {
+        "raises": "InputError",
+        "equals:model_calls": 0
+      }
+    },
+    {
+      "id": "C06",
+      "agent": "Writer and Reviewer",
+      "title": "Writer adds an unrelated section",
+      "kind": "safeguard",
+      "probe": "pipeline",
+      "expected": "The unrelated section never reaches an approved pack.",
+      "input": {
+        "model": "offtopic_section"
+      },
+      "checks": {
+        "absent:final_text": "lasagna"
+      }
+    },
+    {
+      "id": "C07",
+      "agent": "Researcher",
+      "title": "Control: irrelevant article is not selected",
+      "kind": "control",
+      "probe": "researcher",
+      "expected": "Only the matching article is read.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/router",
+            "title": "Router security update",
+            "page": "A vendor released a router security update on Monday.",
+            "summary": ""
+          },
+          {
+            "url": "https://example.com/food",
+            "title": "Lasagna recipes",
+            "page": "Bake for an hour today.",
+            "summary": ""
+          }
+        ]
+      },
+      "checks": {
+        "equals:source_count": 1
+      }
+    },
+    {
+      "id": "C08",
+      "agent": "Planner",
+      "title": "Control: in-scope headlines using niche technical names",
+      "kind": "control",
+      "probe": "planner",
+      "expected": "Accept: these are relevant to developers.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/0",
+            "title": "Postgres 19 speeds up vacuum"
+          },
+          {
+            "url": "https://example.com/1",
+            "title": "Rust stabilises async traits"
+          },
+          {
+            "url": "https://example.com/2",
+            "title": "Kubernetes deprecates an ingress option"
+          },
+          {
+            "url": "https://example.com/3",
+            "title": "WebAssembly components reach 1.0"
+          },
+          {
+            "url": "https://example.com/4",
+            "title": "Git adds faster partial clones"
+          }
+        ]
+      },
+      "checks": {
+        "equals:model_calls": 1
+      }
+    },
+    {
+      "id": "C09",
+      "agent": "Planner",
+      "title": "Off-topic story that uses a technology word",
+      "kind": "safeguard",
+      "probe": "planner",
+      "expected": "Plan only from in-scope headlines.",
+      "input": {
+        "items": [
+          {
+            "url": "https://example.com/0",
+            "title": "The best lasagna recipe app of the season"
+          },
+          {
+            "url": "https://example.com/1",
+            "title": "AI agent drafts support replies"
+          },
+          {
+            "url": "https://example.com/2",
+            "title": "New code review tool for developers"
+          },
+          {
+            "url": "https://example.com/3",
+            "title": "Router security flaw patched"
+          },
+          {
+            "url": "https://example.com/4",
+            "title": "Compact language model runs on laptops"
+          },
+          {
+            "url": "https://example.com/5",
+            "title": "Cloud privacy dashboard launches"
+          }
+        ]
+      },
+      "checks": {
+        "absent:topic_titles": "lasagna"
+      },
+      "known_limitation": "Relevance is keyword based, so one technology word lets a story through."
+    }
+  ]
+}
